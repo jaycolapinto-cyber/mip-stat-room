@@ -574,6 +574,9 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr[hidden]{display:none}
 .namebtn{border:0;background:none;padding:0;font-weight:600;font-size:14.5px;cursor:pointer;text-align:left;color:var(--ink)}
 tbody tr:hover .namebtn{color:var(--court);text-decoration:underline;text-underline-offset:3px}
+.davelinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.davelink{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-weight:600;color:var(--ink);text-decoration:none;min-height:44px}
+.davelink:hover,.davelink:focus-visible{border-color:var(--court);color:var(--court)}
 .bar{display:inline-block;vertical-align:middle;width:76px;height:7px;border-radius:99px;background:var(--line-soft);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--court)}
 .thin{color:var(--faint);font-size:11px;font-weight:600}
@@ -879,7 +882,7 @@ a.rankchip.power:hover{background:rgba(217,248,75,.22)}
   </section>
 
   <section id="panel-standings" role="tabpanel" aria-labelledby="tab-standings" tabindex="-1" hidden>
-    <div class="controls">
+    <div class="controls" hidden style="display:none">
       <div class="field">
         <label for="selLeague">League</label>
         <select id="selLeague"></select>

@@ -563,7 +563,7 @@ const LAUNCH = [
   { view: 'records', group: 'Records', title: 'Wall of Fame', blurb: 'Nineteen club records \u2014 longest streak, the perfect night, the fiercest rivalry \u2014 each with the games behind it.' },
   { view: 'player', group: 'Look someone up', title: 'Player profile', blurb: 'One player\u2019s whole record: partners, rivals, streaks and every game they have played.' },
   { view: 'compare', group: 'Two players', title: 'Head to head', blurb: 'Put any two players side by side and see who has the better of it.' },
-  { view: 'standings', group: 'Leagues', title: 'Standings', blurb: 'Dave\u2019s published standings for every league, week by week.' },
+  { view: 'standings', group: 'Leagues', title: 'Standings', blurb: 'Links to Dave\u2019s standings page for every league.' },
 ];
 
 /** A short ranked list of names for the landing page. Names open the player. */
@@ -1039,24 +1039,28 @@ function renderCompare() {
 }
 
 /* --------------------------------------------------------- standings view */
+// Since 2026-11-30 Dave keeps every league's standings on his own site (one
+// page per league, merrickinapickle.com > Standings) and the Stat Room no
+// longer copies them, so this tab points people at his pages instead of
+// showing a table that would only go stale.
+const DAVE_SITE = 'https://merrickinapickle.com/';
+const DAVE_PAGES = [
+  ['Sunday AM Ladies', 'sunday-ladies-standings'],
+  ['Monday OG', 'monday-og-standings'],
+  ['Tuesday Nooners', 'tuesday-nooners-standings'],
+  ['Wednesday Big Dogs (Newbridge Inn)', 'wed-big-dogs-standings'],
+  ['Thursday Night (Carpenters Pub)', 'thursday-night-standings'],
+  ['Friday AM', 'friday-am-standings'],
+  ['Weekly Leaderboard \u2014 all leagues', 'weekly-leaderboard'],
+  ['Standings Archive \u2014 past seasons', 'standings-archive'],
+];
 function renderStandings() {
-  if (state.league === 'master') return renderMaster();
-  const l = leagueById.get(state.league);
-  const rows = [...l.standings].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   $('#standingsBody').innerHTML = `
     <div class="card">
-      <div class="card-h"><h2>${esc(l.label)}</h2><span class="meta">${esc(leagueTag(l))} · ${rows.length} players</span></div>
-      <p class="foot" style="margin:2px 0 0">Compare this against the same workbook on merrickinapickle.com — the numbers should be identical.</p>
-      <div class="scroller"><table>
-        <thead><tr><th>#</th><th>Player</th><th>W</th><th>L</th><th>Games</th><th>Win rate</th><th>Pts for</th><th>Pts agst</th><th>Diff</th><th>Points</th></tr></thead>
-        <tbody>${rows.map((r) => `<tr data-player="${esc(r.id)}">
-          <td class="num thin">${r.rank ?? ''}</td>
-          <td><button class="namebtn" data-player="${esc(r.id)}">${esc(nameOf(r.id))}</button></td>
-          <td class="num">${r.wins ?? '—'}</td><td class="num">${r.losses ?? '—'}</td><td class="num">${r.games ?? '—'}</td>
-          <td class="num">${r.winPct != null ? pct(r.winPct) : '—'}</td>
-          <td class="num">${r.pf ?? '—'}</td><td class="num">${r.pa ?? '—'}</td>
-          <td class="num">${r.diff != null ? signed(r.diff) : '—'}</td>
-          <td class="num">${r.points ?? '—'}</td></tr>`).join('')}</tbody></table></div>
+      <div class="card-h"><h2>League standings</h2><span class="meta">on merrickinapickle.com</span></div>
+      <p class="foot" style="margin:2px 0 12px">Dave posts the standings for every league on the Merrick in a Pickle site. Pick a league to open its page.</p>
+      <div class="davelinks">${DAVE_PAGES.map(([label, slug]) =>
+        `<a class="davelink" href="${DAVE_SITE}${slug}" target="_blank" rel="noopener">${esc(label)}<span aria-hidden="true">\u2197</span></a>`).join('')}</div>
     </div>`;
 }
 

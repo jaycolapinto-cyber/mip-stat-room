@@ -25,7 +25,7 @@ for (const [w, h, tag] of [[1400, 1000, 'desktop'], [390, 844, 'phone']]) {
     return [...c].sort((a, b) => b[1] - a[1])[0][0];
   }); })());
 
-  for (const url of [`#/player/${id}`, '#/standings/master']) {
+  for (const url of [`#/player/${id}`, '#/power']) {   // standings became links to Dave's pages 2026-11-30
     await go(p, 'http://127.0.0.1:8321/' + url);
     await p.waitForTimeout(600);
 
