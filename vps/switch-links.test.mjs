@@ -37,12 +37,12 @@ t('a league file is refused as the weekly table', !checkWorkbook(WEEKLY, file(nb
 t('the weekly table is refused as a league', !checkWorkbook(nb, file(WEEKLY), file(nb)).ok);
 
 // --- checkWorkbook: made-up files
-t('a later week of the same season is accepted', checkWorkbook(nb, fake(season, 'WEEK 12', 60), file(nb)).ok);
+t('a later week of the same season is accepted', checkWorkbook(nb, fake(season, 'WEEK 99', 60), file(nb)).ok);
 const older = checkWorkbook(nb, fake(season, 'WEEK 3', 60), file(nb));
 t('an earlier week is refused', !older.ok && /Week 3/.test(older.reason), older);
-const small = checkWorkbook(nb, fake(season, 'WEEK 12', 5), file(nb));
+const small = checkWorkbook(nb, fake(season, 'WEEK 99', 5), file(nb));
 t('a table half the size or less is refused', !small.ok && /5 players/.test(small.reason), small);
-t('an empty table is refused', !checkWorkbook(nb, fake(season, 'WEEK 12', 0), null).ok);
+t('an empty table is refused', !checkWorkbook(nb, fake(season, 'WEEK 99', 0), null).ok);
 t('no banner at all is fine (four leagues have none)', checkWorkbook(nb, fake(season, 'MIP', 60), file(nb)).ok);
 t('a new season id is refused', !checkWorkbook(nb, fake('Player-Rankings-ZZZZZZZZZZZZZZZ', 'WEEK 1', 60), file(nb)).ok);
 t('with nothing to compare to, a sound file is accepted', checkWorkbook(nb, fake(season, 'WEEK 1', 3), null).ok);

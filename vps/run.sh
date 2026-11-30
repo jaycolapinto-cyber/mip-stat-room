@@ -84,6 +84,13 @@ if [ "$JOB" = "weekly" ] || [ "$JOB" = "daily" ]; then
 # updating the old one. Follow him by itself when the new file is provably the
 # same league and season (vps/switch-links.mjs); email Jay only for a link it
 # could not verify. Runs before the download so the switched links are used.
+# 2026-11-30 Jay: Dave keeps the standings on his own site now (one page per
+# league on merrickinapickle.com), so the Stat Room stopped pulling them. The
+# old Stats & Standings page is gone (404). To turn standings back on, delete
+# vps/standings-paused.
+if [ -f vps/standings-paused ]; then
+  echo "-- standings: paused (vps/standings-paused)"
+else
 echo "-- standings page"
 node vps/switch-links.mjs > "$LOGS/.standingspage.log" 2>&1; SPG=$?
 cat "$LOGS/.standingspage.log"
@@ -135,6 +142,7 @@ fi
 # sources.mjs too: a followed link can bring a byte-identical file, and the
 # new link must still be published or tomorrow switches it all over again.
 git diff --quiet -- importer/live/standings importer/sources.mjs || PULLED+=("standings")
+fi   # standings-paused
 
 echo "-- dupr"
 # DUPR locked other players' ratings 2026-10-28 to 11-01; readable again from
