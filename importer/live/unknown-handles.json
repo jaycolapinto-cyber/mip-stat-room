@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T04:17:02.640Z",
+ "generated": "2026-12-08T04:17:43.401Z",
  "handles": [
   {
    "handle": "Player P.",
@@ -1867,6 +1867,71 @@
    "candidates": null
   },
   {
+   "handle": "Richard V.",
+   "games": 22,
+   "nights": 2,
+   "firstSeen": "2026-09-24",
+   "lastSeen": "2026-12-08",
+   "tournaments": [
+    "OEpUZTFPzW8Q0PDgHSgK",
+    "qtLV5wI5qEPfBQjSTc5i"
+   ],
+   "playedWith": [
+    {
+     "handle": "John M.",
+     "games": 5
+    },
+    {
+     "handle": "Adam K.",
+     "games": 5
+    },
+    {
+     "handle": "Angel V.",
+     "games": 4
+    },
+    {
+     "handle": "Bobby P",
+     "games": 4
+    },
+    {
+     "handle": "Josh J.",
+     "games": 4
+    },
+    {
+     "handle": "M Spezio",
+     "games": 3
+    },
+    {
+     "handle": "Vincent C.",
+     "games": 3
+    },
+    {
+     "handle": "Jason V.",
+     "games": 3
+    },
+    {
+     "handle": "Rex B.",
+     "games": 3
+    },
+    {
+     "handle": "Adrian M.",
+     "games": 2
+    },
+    {
+     "handle": "D-Hub27🍺",
+     "games": 2
+    },
+    {
+     "handle": "Roven R.",
+     "games": 2
+    }
+   ],
+   "candidates": [
+    "Richard Vaselli",
+    "Richard Vergara"
+   ]
+  },
+  {
    "handle": "18 1.",
    "games": 22,
    "nights": 3,
@@ -3229,66 +3294,6 @@
     }
    ],
    "candidates": null
-  },
-  {
-   "handle": "Richard V.",
-   "games": 11,
-   "nights": 1,
-   "firstSeen": "2026-09-24",
-   "lastSeen": "2026-09-24",
-   "tournaments": [
-    "OEpUZTFPzW8Q0PDgHSgK"
-   ],
-   "playedWith": [
-    {
-     "handle": "John M.",
-     "games": 5
-    },
-    {
-     "handle": "Angel V.",
-     "games": 4
-    },
-    {
-     "handle": "Bobby P",
-     "games": 4
-    },
-    {
-     "handle": "M Spezio",
-     "games": 3
-    },
-    {
-     "handle": "Adam K.",
-     "games": 3
-    },
-    {
-     "handle": "Josh J.",
-     "games": 3
-    },
-    {
-     "handle": "Vincent C.",
-     "games": 3
-    },
-    {
-     "handle": "Jason V.",
-     "games": 3
-    },
-    {
-     "handle": "Rex B.",
-     "games": 3
-    },
-    {
-     "handle": "Adrian M.",
-     "games": 1
-    },
-    {
-     "handle": "Luis L.",
-     "games": 1
-    }
-   ],
-   "candidates": [
-    "Richard Vaselli",
-    "Richard Vergara"
-   ]
   },
   {
    "handle": "Wangsta 🫡",
