@@ -58,6 +58,14 @@ fi
 git fetch -q origin && git reset -q --hard origin/main && git clean -qfd importer/live || {
   alert "MIP Stats: couldn't reach GitHub" "The $WHEN Stat Room update couldn't download the latest copy of the site from GitHub, so it stopped before changing anything. This is usually a brief GitHub outage and fixes itself by $NEXT. If it repeats, ask Claude Code to check the server's GitHub deploy key."
   line "$JOB: stopped, git fetch failed"; exit 1; }
+
+# Master switch. 2026-12-25 Jay: Dave has his own now, so all updates are
+# paused. The site stays up as it was. To resume, delete vps/updates-paused.
+if [ -f vps/updates-paused ]; then
+  echo "-- all updates paused (vps/updates-paused)"
+  line "$JOB: paused, nothing fetched"
+  exit 0
+fi
 npm ci --silent >/dev/null 2>&1 || true
 
 # Practice-only: forget one night the site already has (a local commit that is
